@@ -6,6 +6,8 @@ A read-only audit and descriptive analysis of a retail sales and inventory sampl
 
 Open the [interactive dashboard](dashboard.html) for the monthly trend, top product categories and stores, and date-specific inventory snapshot. This is a standalone HTML dashboard; no saved Power BI .pbix is included yet.
 
+![Project 6 dashboard preview](assets/dashboard_preview.png)
+
 ## Verified findings
 
 | Measure | Result |
@@ -39,4 +41,5 @@ The file-level audit and calculations are complete. MySQL schema/table creation 
 - `analysis_summary.csv`: headline output table.
 
 The findings describe this sample only. The files contain no purchase orders, receipts, promised/actual delivery dates, customer IDs, or valid transaction IDs, so supplier delivery performance, lead time, fill rate, customer return rate, and causal stockout claims are out of scope.
+
 
