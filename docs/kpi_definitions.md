@@ -13,6 +13,7 @@
 | Recorded retail inventory value | Sum of Stocks Selling Amount for active intervals as of date | Formula reconciles to quantity × unit selling price |
 | On-hand units | Sum Qty on hand for active intervals as of date | Preserve negative and zero quantities |
 | Zero-balance rows | Count active rows with Qty on hand=0 | Not a stockout rate without expected assortment denominator |
-| Inventory coverage | Sales rows with exactly one active stock interval ÷ sales rows | 73.62% overall; show unmatched cases |
+| Inventory coverage | Sales rows with exactly one active stock interval ÷ sales rows | 73.63% overall; show unmatched cases |
 
 Never label supplier-attributed sales as supplier performance, or monthly partial April as a complete month.
+

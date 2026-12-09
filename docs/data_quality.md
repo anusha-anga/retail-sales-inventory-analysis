@@ -13,7 +13,7 @@ Both files contain 2,326 products and 40 stores. They contain 30 anonymized supp
 
 ## Sales checks
 
-- Date range: 2025-06-01 through 2026-04-24. Sales dates are stored as `DD-MM-YYYY` in the CSV.
+- Date range: 2025-06-01 through 2026-04-24. Sales dates are stored as ISO `YYYY-MM-DD` in the CSV.
 - 118,260 rows have `Is Return = 0`; 7,491 have `Is Return = 1` (5.96% of rows). Call this **return-line share**, not a return rate: there is no transaction ID or customer-level denominator.
 - Every return row has quantity, sales amount, and COGS below zero; every return quantity is exactly −1. No non-return row has negative quantity, sales, or COGS. There are two zero-quantity and nine zero-sales non-return rows.
 - Positive sales: $11,215,681.26; negative return sales: −$733,571.01; net sales: $10,482,110.25.
@@ -44,7 +44,7 @@ Match sales to inventory using Product No, Store, Sales Channel, and `Transactio
 
 | Match outcome | Sales rows | Share |
 |---|---:|---:|
-| Exactly one active inventory interval | 92,591 | 73.62% |
+| Exactly one active inventory interval | 92,591 | 73.63% |
 | Product/store/channel exists, but no interval active that day | 30,443 | 24.21% |
 | No product/store/channel inventory key | 2,717 | 2.16% |
 | Multiple active intervals | 0 | 0% |
@@ -54,3 +54,4 @@ Adding supplier to the key does not change these counts. Keep the two fact table
 ## Interpretation limits
 
 The sample supports descriptive analysis, not causal claims. No purchase order, receipt, shipment, promised date, actual delivery date, customer identifier, or valid transaction identifier was found in these schemas. Therefore no lead-time, on-time delivery, fill-rate, procurement performance, customer return rate, or verified stockout rate can be calculated. The dataset description states a 40-store, 2,326-SKU stratified sample across three divisions; retailer identity and full collection methodology are not disclosed in the record.
+

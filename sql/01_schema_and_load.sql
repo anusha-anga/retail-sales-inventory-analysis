@@ -1,6 +1,7 @@
 -- MySQL 8.0 template. Update the two paths for your computer before running.
 -- Run in a new schema. This script creates tables; it does not edit source CSVs.
--- In Workbench, enable LOCAL INFILE support if your connection requires it.
+-- The user's local server has LOCAL INFILE disabled. Do not enable it without approval.
+-- Use Power BI's Text/CSV import or an approved secure staging workflow instead.
 
 CREATE DATABASE IF NOT EXISTS retail_performance;
 USE retail_performance;
@@ -39,7 +40,8 @@ LOAD DATA LOCAL INFILE '../data/retail_inventory_ml_apl.csv'
 INTO TABLE fact_inventory
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
-LINES TERMINATED BY '\n'
+LINES TERMINATED BY '
+'
 IGNORE 1 LINES
 (@start_date, @end_date, stock_status, supplier, product_no, product_description,
  product_division, product_category, product_subcategory, product_segment,
@@ -52,13 +54,16 @@ LOAD DATA LOCAL INFILE '../data/retail_sales_ml_apl.csv'
 INTO TABLE fact_sales
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
-LINES TERMINATED BY '\n'
+LINES TERMINATED BY '
+'
 IGNORE 1 LINES
 (@transaction_date, sales_type, is_return, reason_of_return, supplier,
  product_no, product_description, product_division, product_category,
  product_subcategory, product_segment, store_id, sales_channel, qty_sold,
  sales_amount, cogs, number_of_transactions)
-SET transaction_date = STR_TO_DATE(TRIM(@transaction_date), '%d-%m-%Y');
+SET transaction_date = STR_TO_DATE(TRIM(@transaction_date), '%Y-%m-%d');
 
--- If Workbench reports an empty table, resolve LOCAL INFILE permission first.
+-- LOAD DATA LOCAL INFILE is provided as a template only; local loading was blocked by server/client policy.
 -- Verify load row counts with sql/02_validation.sql before analysis.
+
+

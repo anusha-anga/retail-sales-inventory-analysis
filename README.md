@@ -1,14 +1,12 @@
 # Retail Sales & Inventory Performance Analysis
 
-An Excel portfolio analysis of a retail sales and inventory sample. The workbook summarizes sales by category and month, calculates sales KPIs, and uses stock validity dates to create an April 24, 2026 inventory snapshot.
+A read-only audit and descriptive analysis of a retail sales and inventory sample. The full project walkthrough, verified findings, and honest implementation status are in `docs/`.
 
-## Dashboard preview
+## Dashboard
 
-![Dashboard summary and category sales](assets/dashboard_summary.png)
+Open the [interactive dashboard](dashboard.html) for the monthly trend, top product categories and stores, and date-specific inventory snapshot. This is a standalone HTML dashboard; no saved Power BI .pbix is included yet.
 
-![Monthly net sales trend](assets/monthly_net_sales.png)
-
-## Key findings
+## Verified findings
 
 | Measure | Result |
 |---|---:|
@@ -18,38 +16,27 @@ An Excel portfolio analysis of a retail sales and inventory sample. The workbook
 | Gross margin | 44.21% |
 | Return rows | 7,491 (5.96% of rows; not a customer return rate) |
 | Return value magnitude | $733,571.01 |
-| Inventory on hand, April 24, 2026 | 37,187 units |
-| Recorded retail inventory value, April 24, 2026 | $3,592,535.99 |
-| Active zero / negative balance rows | 2,784 / 321 |
+| Exact date-valid inventory match | 73.63% of sales rows |
+| Inventory on hand, Apr. 24, 2026 | 37,187 units |
+| Source-recorded retail inventory value | $3,592,535.99 |
 
-The highest sales months were December 2025 ($1.79M) and August 2025 ($1.54M). April 2026 is partial through April 24. Top categories were Scholar Footwear Retro Legend and Scholar Footwear Trailblazer, each near $1.9M.
+April 2026 is partial through April 24. Inventory cost has reconciliation errors and is not presented as validated valuation. Full definitions and caveats: `docs/data_quality.md`.
 
-## Tools and work performed
+## Implementation status
 
-- **Microsoft Excel**: SUM, COUNTIF, SUMIF, SUMIFS, PivotTables, and PivotCharts for KPIs, category mix, monthly trend, and the date-aware stock snapshot.
-- **SQL scripts**: optional MySQL templates are included under `sql/`; they have not been run as part of this Excel analysis.
-- **Power BI DAX notes**: included as a possible next step; a Power BI report has not been built.
+The file-level audit and calculations are complete. MySQL schema/table creation succeeded locally, but CSV loading was blocked by disabled `LOCAL INFILE`; no SQL analysis queries were run on imported tables. Power BI contains the imported inventory CSV only; the sales table, measures, visuals, and saved PBIX remain unfinished. See `docs/project_walkthrough.md` and `docs/interview_prep.md` for the actual tools used and interview-ready explanation.
 
-## Data and limitations
+## Data source
 
-The source describes a retail sample of 40 storefronts and 2,326 SKUs. The retailer and full collection method are not identified. Returns are represented by negative quantities and amounts. Inventory cost amounts do not consistently reconcile to quantity multiplied by unit cost, so recorded stock cost should not be treated as validated. Zero and negative stock rows are counts, not a verified stockout rate. A separate full-file audit matched an active inventory interval for about 73.6% of sales rows; unmatched sales must be retained and reported.
-
-Raw CSVs and Excel workbooks are not included. Obtain the CSV files from the [Mendeley Data record](https://data.mendeley.com/datasets/27x8mjm8k4/1), DOI `10.17632/27x8mjm8k4.1`. The dataset is shared under CC BY 4.0; cite the source when reusing the data.
+[Retail Transactions and Stocks Data](https://data.mendeley.com/datasets/27x8mjm8k4/1), DOI `10.17632/27x8mjm8k4.1`, CC BY 4.0. The CSVs are not included in this repository; see `data/README.md` for source and attribution. Keep originals unchanged.
 
 ## Repository contents
 
-- `assets/`: Excel dashboard screenshots.
-- `data/README.md`: source, attribution, and instructions for placing local data.
-- `docs/`: walkthrough, data dictionary, audit findings, and KPI definitions.
-- `powerbi/dax_measures.md`: DAX examples for a future Power BI version.
-- `sql/`: MySQL schema/load, validation, and analysis templates.
-- `analysis_summary.csv`: headline measures shown in the dashboard.
+- `docs/`: audit, dictionary, KPI definitions, walkthrough, Power BI design, and interview prep.
+- `sql/`: MySQL schema/load template, validation SQL, and analysis SQL.
+- `powerbi/dax_measures.md`: measures prepared for implementation.
+- `assets/`: existing dashboard preview images.
+- `analysis_summary.csv`: headline output table.
 
-## Reproduce the Excel analysis
+The findings describe this sample only. The files contain no purchase orders, receipts, promised/actual delivery dates, customer IDs, or valid transaction IDs, so supplier delivery performance, lead time, fill rate, customer return rate, and causal stockout claims are out of scope.
 
-1. Obtain the two CSV files from the source record and keep the originals unchanged.
-2. Follow the formulas and PivotTable steps in `docs/project_walkthrough.md`.
-3. For the inventory snapshot, include rows where `Start Date <= 2026-04-24` and `End Date >= 2026-04-24`.
-4. Compare outputs with `analysis_summary.csv` and review caveats in `docs/data_quality.md`.
-
-The findings are descriptive for the supplied sample and do not establish causality or forecast future performance.
